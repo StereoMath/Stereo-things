@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visagens e Assombrações de Belém</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#07090B;
+  --bg2:#0C1210;
+  --bg3:#090E14;
+  --gold:#C49A50;
+  --gold2:rgba(196,154,80,.18);
+  --gold3:rgba(196,154,80,.35);
+  --ember:#A03A18;
+  --bright:#E2D8C4;
+  --mist:#C0B89A;
+  --text:#988E7C;
+  --dim:#584E40;
+  --green:#2A6A4A;
+  --red:#8A2020;
+  --f-head:Georgia,'Times New Roman',Times,serif;
+  --f-body:'Palatino Linotype',Palatino,Georgia,serif;
+}
+
+html,body{
+  height:100%;overflow:hidden;
+  background:var(--bg);color:var(--text);
+  font-family:var(--f-body);
+}
+
+.wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+
+.stage{flex:1;overflow:hidden;position:relative}
+
+.slide{
+  position:absolute;inset:0;
+  padding:4vh 5vw;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  opacity:0;visibility:hidden;
+  transition:opacity .4s ease,visibility .4s ease;
+  overflow:hidden;
+}
+.slide.on{opacity:1;visibility:visible}
+
+.bar{
+  height:52px;min-height:52px;
+  background:rgba(7,9,11,.95);
+  border-top:1px solid rgba(196,154,80,.12);
+  display:flex;align-items:center;justify-content:center;gap:1.6rem;
+  flex-shrink:0;
+}
+.btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(196,154,80,.35);
+  background:rgba(196,154,80,.06);
+  color:#C49A50;font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+  font-family:Georgia,serif;
+}
+.btn:disabled{opacity:.22;cursor:default}
+.ctr{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:.72rem;letter-spacing:.22em;color:#584E40;min-width:48px;text-align:center;
+}
+
+.dots{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:6px;z-index:10;
+}
+.d{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(88,78,64,.5);cursor:pointer;
+  transition:background .25s,transform .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.d.on{background:#C49A50;transform:scale(1.6)}
+
+.lbl{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(.52rem,.9vw,.68rem);
+  letter-spacing:.38em;color:#C49A50;text-transform:uppercase;
+  margin-bottom:1.2vh;display:block;
+}
+.h1{
+  font-family:Georgia,'Times New Roman',Times,serif;
+  font-weight:bold;color:#E2D8C4;
+  font-size:clamp(1.6rem,4vw,3rem);
+  line-height:1.1;margin-bottom:2vh;
+}
+.h1 .g{color:#C49A50}
+.rule{width:44px;height:2px;background:linear-gradient(90deg,#A03A18,#C49A50);margin-bottom:2vh}
+.box{width:min(1300px,88vw);position:relative;z-index:2}
+
+.bq{border-left:2.5px solid #A03A18;padding:.7vh 0 .7vh 1.5rem;margin:1.4vh 0}
+.bq p{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;color:#C0B89A;font-size:clamp(.9rem,1.5vw,1.25rem);line-height:1.7}
+.bq footer{font-family:Georgia,serif;font-size:clamp(.48rem,.7vw,.6rem);color:#584E40;letter-spacing:.22em;text-transform:uppercase;margin-top:.5vh}
+
+.tag{display:inline-block;background:#C49A50;color:#07090B;font-family:Georgia,serif;font-size:clamp(.46rem,.68vw,.58rem);letter-spacing:.18em;text-transform:uppercase;padding:.28vh .8vw;margin:.2rem .2rem 0 0}
+
+/* SLIDE 1 */
+.s1{background:#07090B;text-align:center}
+.s1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(30,60,35,.25) 0%,transparent 58%)}
+.capa{position:relative;z-index:2}
+.cpre{font-family:Georgia,serif;font-size:clamp(.55rem,.9vw,.7rem);letter-spacing:.42em;color:#C49A50;text-transform:uppercase;margin-bottom:1.8vh;display:block}
+.ctit{font-family:Georgia,'Times New Roman',Times,serif;font-weight:bold;font-size:clamp(5rem,15vw,12rem);line-height:.82;letter-spacing:-.015em;color:#C49A50;display:block;margin-bottom:.4vh}
+.cand{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(1rem,2.2vw,1.7rem);color:#C0B89A;margin:.8vh 0;display:block}
+.csub{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:bold;font-size:clamp(1.4rem,3.5vw,2.8rem);color:#E2D8C4;margin-bottom:3vh;display:block}
+.cline{width:100px;height:1px;background:linear-gradient(90deg,transparent,#C49A50,transparent);margin:2vh auto}
+.caut{font-family:Georgia,serif;font-size:clamp(.72rem,1.2vw,.95rem);color:#584E40;letter-spacing:.18em;text-transform:uppercase;display:block}
+.cfoot{position:absolute;bottom:3vh;left:50%;transform:translateX(-50%);font-family:Georgia,serif;font-size:clamp(.46rem,.72vw,.6rem);letter-spacing:.26em;color:#584E40;text-transform:uppercase;white-space:nowrap;z-index:2;text-align:center}
+.serp{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:72%;max-width:700px;opacity:.06;z-index:1}
+
+/* SLIDE 2 */
+.s2{background:#0C1210}
+.s2 .box{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center}
+.mrow{margin-bottom:1.3vh}
+.mtg{font-family:Georgia,serif;font-size:clamp(.48rem,.7vw,.6rem);letter-spacing:.3em;color:#C49A50;text-transform:uppercase}
+.mvl{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(.9rem,1.4vw,1.15rem);color:#E2D8C4}
+
+/* SLIDE 3 */
+.s3{background:#07090B}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vw;width:100%}
+.card{border:1px solid rgba(196,154,80,.1);padding:3.5vh 2vw 3vh;text-align:center;position:relative;transition:border-color .25s}
+.card:hover{border-color:rgba(196,154,80,.35)}
+.card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:2px;background:#C49A50}
+.cn{font-family:Georgia,serif;font-size:2.6rem;color:rgba(196,154,80,.08);font-weight:bold;position:absolute;bottom:.6vh;right:1vw;line-height:1}
+.cg2{font-size:1.4rem;display:block;margin-bottom:1.2vh;opacity:.65}
+.ct{font-family:Georgia,'Times New Roman',serif;font-size:clamp(.9rem,1.5vw,1.2rem);font-weight:bold;color:#E2D8C4;margin-bottom:1.2vh}
+.cd{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.78rem,1.1vw,.94rem);color:#988E7C;line-height:1.65}
+
+/* SLIDE 4 */
+.s4{background:#090E14}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4.5vw;align-items:start;width:100%}
+.stat{display:flex;align-items:baseline;gap:.6rem;margin:1.2vh 0}
+.sn{font-family:Georgia,serif;font-weight:bold;font-size:clamp(2.5rem,5vw,4rem);color:rgba(196,154,80,.22);line-height:1}
+.sl{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.78rem,1.1vw,.94rem);color:#584E40}
+.tl{padding-left:1.5rem;border-left:1px solid rgba(196,154,80,.35);display:flex;flex-direction:column;gap:1.4vh;margin-top:1vh}
+.tli{position:relative}
+.tli::before{content:'';position:absolute;left:-1.6rem;top:.45em;width:7px;height:7px;border-radius:50%;background:#C49A50}
+.tly{font-family:Georgia,serif;font-size:clamp(.7rem,1vw,.88rem);color:#C49A50;letter-spacing:.1em}
+.tld{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(.76rem,1.05vw,.92rem);color:#988E7C;line-height:1.5}
+
+/* SLIDE 5 */
+.s5{background:#07090B}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;width:100%}
+.ec{background:rgba(8,12,10,.92);border:1px solid rgba(196,154,80,.08);border-left:3px solid #A03A18;padding:2vh 1.4vw;transition:border-left-color .25s}
+.ec:hover{border-left-color:#C49A50}
+.ec:nth-child(3){border-left-color:#2A6A4A}
+.ec:nth-child(4){border-left-color:#7A4A18}
+.en{font-family:Georgia,serif;font-size:clamp(.85rem,1.3vw,1.1rem);font-weight:bold;color:#E2D8C4;margin-bottom:.4vh}
+.ee{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.7rem,.98vw,.88rem);color:#C49A50;margin-bottom:.7vh}
+.ed{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(.74rem,1.05vw,.9rem);color:#988E7C;line-height:1.55}
+
+/* SLIDE 6 */
+.s6{background:#090E14;text-align:center}
+.prop{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.9rem,1.6vw,1.32rem);color:rgba(192,182,162,.7);line-height:1.85;max-width:660px;margin:2vh auto}
+.cmap{display:flex;align-items:center;justify-content:center;gap:2.5vw;margin:1.8vh 0}
+.cp{text-align:center}
+.cpi{font-size:1.6rem;display:block;margin-bottom:.4vh}
+.cpn{font-family:Georgia,serif;font-size:clamp(.52rem,.8vw,.68rem);color:#C49A50;letter-spacing:.2em;text-transform:uppercase}
+.cpd{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.65rem,.9vw,.78rem);color:#584E40}
+.note{margin:2vh auto 0;padding:1.6vh 2.5vw;border:1px solid rgba(196,154,80,.1);max-width:560px;font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.76rem,1.1vw,.95rem);color:#584E40;line-height:1.65}
+
+/* SLIDE 7 */
+.s7{background:#07090B}
+.dw{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;width:100%}
+.ds{padding:3vh 2vw}
+.dl{background:rgba(8,20,12,.6);border:1px solid rgba(42,106,74,.2)}
+.dr{background:rgba(20,8,8,.6);border:1px solid rgba(138,32,32,.2)}
+.ddiv{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dvs{font-family:Georgia,serif;font-size:.55rem;letter-spacing:.3em;color:#584E40;writing-mode:vertical-rl;text-transform:uppercase}
+.dn{font-family:Georgia,serif;font-size:clamp(1rem,1.8vw,1.5rem);font-weight:bold;margin-bottom:1vh}
+.dl .dn{color:#3AAA7A}
+.dr .dn{color:#AA3030}
+.dt{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(.76rem,1.1vw,.94rem);color:#988E7C;line-height:1.6;margin-bottom:.45vh}
+.dt strong{color:#C0B89A}
+
+/* SLIDE 8 */
+.s8{background:#0C1210;text-align:center}
+.oq{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.95rem,1.7vw,1.45rem);color:#C0B89A;line-height:1.82;max-width:760px;margin:0 auto}
+.opills{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;margin-top:3vh;width:100%}
+.op{text-align:center;padding:1.8vh .8vw}
+.opnum{font-family:Georgia,serif;font-size:clamp(2rem,3.5vw,2.8rem);color:rgba(196,154,80,.12);font-weight:bold;display:block}
+.opt{font-family:Georgia,serif;font-size:clamp(.5rem,.8vw,.68rem);color:#C49A50;letter-spacing:.18em;text-transform:uppercase;margin:.3vh 0}
+.opd{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.68rem,1vw,.86rem);color:#584E40}
+
+/* SLIDE 9 */
+.s9{background:#07090B}
+.objs{display:flex;flex-direction:column;gap:1vh}
+.oi{display:flex;align-items:flex-start;gap:1.5vw;padding:1.2vh 1.2vw;background:rgba(18,24,20,.55);border-left:2px solid rgba(196,154,80,.22);transition:border-color .25s,background .25s}
+.oi:hover{border-left-color:#C49A50;background:rgba(18,24,20,.88)}
+.onum{font-family:Georgia,serif;font-weight:bold;font-size:clamp(1.3rem,2.1vw,1.7rem);color:rgba(196,154,80,.2);min-width:1.8rem;line-height:1}
+.ot{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(.8rem,1.2vw,1rem);color:#988E7C;line-height:1.55;padding-top:.1vh}
+.ot strong{color:#E2D8C4}
+
+/* SLIDE 10 */
+.s10{background:#0C1210}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;width:100%}
+.ac{background:rgba(8,12,10,.85);border:1px solid rgba(196,154,80,.08);padding:2vh 1.4vw;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.ac:hover{border-color:rgba(196,154,80,.35);transform:translateY(-2px)}
+.ac::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#A03A18,#C49A50)}
+.anum{font-family:Georgia,serif;font-size:clamp(.48rem,.72vw,.6rem);letter-spacing:.3em;color:#C49A50;margin-bottom:.6vh}
+.atit{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(.9rem,1.35vw,1.1rem);color:#E2D8C4;margin-bottom:.8vh;line-height:1.3}
+.adsc{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.72rem,1vw,.88rem);color:#988E7C;line-height:1.55}
+.ac.xg{background:rgba(8,18,12,.7);border-color:rgba(42,106,74,.18)}
+.ac.xg .anum{color:#3AAA7A}
+
+/* SLIDE 11 */
+.s11{background:#07090B;text-align:center}
+.s11::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(8,20,12,.35) 0%,transparent 60%)}
+.clo{position:relative;z-index:2}
+.cpre2{font-family:Georgia,serif;font-size:clamp(.5rem,.78vw,.64rem);letter-spacing:.38em;color:#584E40;text-transform:uppercase;margin-bottom:3vh;display:block}
+.cmain{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-weight:bold;font-size:clamp(3rem,10vw,9rem);color:#E2D8C4;line-height:.9;margin-bottom:2.5vh}
+.ccred{font-family:Georgia,serif;font-size:clamp(.52rem,.82vw,.68rem);letter-spacing:.26em;color:#584E40;text-transform:uppercase;margin-bottom:4vh;display:block}
+.cscb{padding:1.6vh 3vw;border:1px solid rgba(196,154,80,.1);display:inline-block}
+.csbn{font-family:Georgia,serif;font-size:clamp(.56rem,.88vw,.74rem);color:#C49A50;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.4vh}
+.csbl{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-style:italic;font-size:clamp(.68rem,.98vw,.85rem);color:#584E40}
+
+@media(max-width:900px){
+  .s2 .box,.two,.dw{grid-template-columns:1fr!important;gap:3vh}
+  .cards,.egrid{grid-template-columns:1fr 1fr!important;gap:2vw}
+  .opills,.agrid{grid-template-columns:1fr 1fr!important}
+  .ddiv{display:none}
+}
+@media(max-width:580px){
+  .cards{grid-template-columns:1fr!important}
+  .egrid,.opills,.agrid{grid-template-columns:1fr!important}
+  .ctit{font-size:clamp(3.8rem,18vw,7rem)!important}
+  .slide{padding:3.5vh 4.5vw}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="dots" id="dc"></div>
+
+    <!-- S1 CAPA -->
+    <section class="slide s1 on">
+      <svg class="serp" viewBox="0 0 800 60" fill="none">
+        <path d="M0,30 C80,8 160,52 240,30 C320,8 400,52 480,30 C560,8 640,52 720,30 C755,20 775,26 800,30" stroke="rgba(196,154,80,.7)" stroke-width="1.6" fill="none"/>
+        <ellipse cx="795" cy="30" rx="6" ry="3.5" fill="rgba(196,154,80,.1)" stroke="rgba(196,154,80,.3)" stroke-width=".9"/>
+        <circle cx="787" cy="27" r="1.4" fill="rgba(196,154,80,.45)"/>
+        <circle cx="787" cy="33" r="1.4" fill="rgba(196,154,80,.45)"/>
+      </svg>
+      <div class="capa">
+        <span class="cpre">Projeto de Leitura</span>
+        <span class="ctit">VISAGENS</span>
+        <span class="cand">e</span>
+        <span class="csub">Assombrações de Belém</span>
+        <div class="cline"></div>
+        <span class="caut">Walcyr Monteiro &nbsp;·&nbsp; Belém, 2000</span>
+      </div>
+      <p class="cfoot">Colégio de Aplicação Hilda Oliveira de Sá &nbsp;·&nbsp; Paragominas, Pará</p>
+    </section>
+
+    <!-- S2 APRESENTAÇÃO -->
+    <section class="slide s2">
+      <div class="box">
+        <div style="position:relative">
+          <div style="font-family:Georgia,serif;font-size:9rem;color:rgba(196,154,80,.05);font-weight:bold;line-height:.65;position:absolute;top:-1vh;left:-1vw;pointer-events:none">&ldquo;</div>
+          <div class="bq" style="border-left-color:#C49A50;position:relative;z-index:2">
+            <p>"Belém, cidade civilizé, não escapa à fascinação do sobrenatural. Não há menino que deixe de ouvir estórias fantásticas, transmitidas por pessoas vindas do interior, onde sobrevive, intensa, a tradição oral dessas lendas."</p>
+            <footer>Leandro Tocantins · À Santa Maria de Belém do Grão Pará</footer>
+          </div>
+          <div class="rule" style="margin-top:2vh"></div>
+          <p style="font-size:clamp(.86rem,1.3vw,1.05rem);line-height:1.72;color:#988E7C">
+            Este projeto convida estudantes a mergulhar no imaginário popular de Belém — uma cidade onde o sobrenatural não é exceção, mas parte constitutiva da memória coletiva. Onde as histórias não terminam com o sono.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.5vh">
+          <span class="lbl">Sobre o Projeto</span>
+          <div>
+            <div class="mrow"><div class="mtg">Obra</div><div class="mvl">Visagens e Assombrações de Belém</div></div>
+            <div class="mrow"><div class="mtg">Autor</div><div class="mvl">Walcyr Monteiro</div></div>
+            <div class="mrow"><div class="mtg">Instituição</div><div class="mvl">Colégio de Aplicação Hilda Oliveira de Sá</div></div>
+            <div class="mrow"><div class="mtg">Localização</div><div class="mvl">Paragominas, Pará, Brasil</div></div>
+          </div>
+          <div>
+            <span class="tag">Literatura Amazônica</span>
+            <span class="tag">Oralidade</span>
+            <span class="tag">Identidade Paraense</span>
+            <span class="tag">Mitologia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 IMAGINÁRIO -->
+    <section class="slide s3">
+      <div class="box">
+        <span class="lbl" style="display:block;text-align:center;margin-bottom:.4vh">Contextualização Cultural</span>
+        <h2 class="h1" style="text-align:center;margin-bottom:3vh">O Imaginário <span class="g">Amazônico</span></h2>
+        <div class="cards">
+          <div class="card"><span class="cg2">◆</span><h3 class="ct">Oralidade</h3><p class="cd">Antes de ser escrita, a cultura amazônica viveu na voz. Os saberes, medos e maravilhas passaram de geração em geração nas histórias contadas à noite — à beira do rio, nos terreiros, nas calçadas de Belém.</p><span class="cn">I</span></div>
+          <div class="card"><span class="cg2">◈</span><h3 class="ct">Encantaria</h3><p class="cd">O sobrenatural não é superstição — é uma forma de ler o mundo. A Cobra Grande, a Matinta e o Lobisomem são expressões do medo, do respeito e da imaginação de um povo entre o rio e a floresta.</p><span class="cn">II</span></div>
+          <div class="card"><span class="cg2">◉</span><h3 class="ct">Identidade</h3><p class="cd">A memória dos assombros é a memória de Belém. Conhecer as visagens é conhecer quem somos e o que o Rio Pará sussurra nas noites de lua cheia sobre nossa própria história.</p><span class="cn">III</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4 OBRA -->
+    <section class="slide s4">
+      <div class="box">
+        <div class="two">
+          <div>
+            <span class="lbl">A Obra e o Autor</span>
+            <h2 class="h1">Walcyr Monteiro<br><span class="g">e as Visagens</span></h2>
+            <div class="rule"></div>
+            <p style="font-size:clamp(.86rem,1.28vw,1.04rem);line-height:1.72;color:#988E7C;margin-bottom:1.6vh">Jornalista e pesquisador paraense, Walcyr Monteiro realizou extenso trabalho de campo nos bairros de Belém, documentando histórias fantásticas em risco de desaparecer com a modernidade.</p>
+            <div class="stat"><span class="sn">25</span><span class="sl">contos selecionados<br>dos mais representativos</span></div>
+            <div class="stat"><span class="sn">3</span><span class="sl">edições — 1985, 1993<br>e 2000 (BASA/SEMEC)</span></div>
+          </div>
+          <div>
+            <div class="bq"><p>"visando tão somente à preservação de um traço cultural que estava fadado ao desaparecimento"</p><footer>Walcyr Monteiro · Apresentação, 3ª ed.</footer></div>
+            <div class="tl">
+              <div class="tli"><div class="tly">1969–1972</div><div class="tld">Pesquisa de campo — Reduto, Pedreira, Acampamento, Jurunas, Soledade, Cidade Velha</div></div>
+              <div class="tli"><div class="tly">1972</div><div class="tld">Publicação inicial no jornal A Província do Pará</div></div>
+              <div class="tli"><div class="tly">1985</div><div class="tld">1ª edição — Gráfica Falângola</div></div>
+              <div class="tli"><div class="tly">1993</div><div class="tld">2ª edição — Edições CEJUP</div></div>
+              <div class="tli"><div class="tly">2000</div><div class="tld">3ª edição — Banco da Amazônia S.A. / BASA</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5 ENTIDADES -->
+    <section class="slide s5">
+      <div class="box">
+        <span class="lbl" style="display:block;text-align:center">As Histórias do Livro</span>
+        <h2 class="h1" style="text-align:center;margin-bottom:2.8vh">Os Habitantes <span class="g">da Noite</span></h2>
+        <div class="egrid">
+          <div class="ec"><div class="en">Matinta Perera</div><div class="ee">"O Pássaro que Assobia à Meia-Noite"</div><p class="ed">Assobia nos becos após as doze badaladas, só cessa quando lhe prometem tabaco. De manhã aparece como velha desconhecida. Transforma-se em qualquer animal conforme sua vontade instável.</p></div>
+          <div class="ec"><div class="en">Lobisomem da Pedreira</div><div class="ee">"A Metamorfose das Sextas-Feiras"</div><p class="ed">Em noite de lua cheia, um rapaz com mancha escura na testa se transforma à mesa de dominó: olhos saltados, presas crescidas, garras — um pacto com o Demônio pago toda sexta à meia-noite.</p></div>
+          <div class="ec"><div class="en">Mãe d'Água</div><div class="ee">"A Senhora dos Igarapés"</div><p class="ed">Guardiã das águas, seduz pescadores e náufragos. Seu domínio estende-se pelos igarapés de Belém — especialmente o temido Igarapé das Almas, no bairro do Reduto.</p></div>
+          <div class="ec"><div class="en">A Porca do Reduto</div><div class="ee">"A Velha que Vira Bicho"</div><p class="ed">Toda noite uma enorme porca corria da Praça Magalhães ao Igarapé das Almas. Quando finalmente a mataram, encontraram no mesmo lugar uma velha desconhecida, ferida de morte.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6 COBRA GRANDE -->
+    <section class="slide s6">
+      <div class="box" style="text-align:center">
+        <span class="lbl" style="display:block;text-align:center">Mitologia Urbana de Belém</span>
+        <h2 class="h1" style="font-size:clamp(2.2rem,5.5vw,4.8rem);margin-bottom:1.6vh">Ela Dorme <span class="g">Sob Belém</span></h2>
+        <p class="prop">"existe enorme cobra sob Belém, cuja cabeça estaria bem abaixo da Catedral e a cauda sob a Basílica de Nazaré. O dia em que tal cobra sair de seu repouso, a cidade se desmoronará e será tragada pelas águas da Baía do Guajará."</p>
+        <p style="font-family:Georgia,serif;font-size:.56rem;letter-spacing:.28em;color:#584E40;text-transform:uppercase;margin-top:-.6vh;margin-bottom:2vh">Walcyr Monteiro · Visagens e Assombrações de Belém</p>
+        <div class="cmap">
+          <div class="cp"><span class="cpi">⛪</span><div class="cpn">Catedral da Sé</div><div class="cpd">Cabeça da Cobra Grande</div></div>
+          <div>
+            <svg width="90" height="20" viewBox="0 0 120 24">
+              <path d="M0,12 C20,4 40,20 60,12 C80,4 100,20 120,12" stroke="rgba(196,154,80,.38)" stroke-width="1.3" fill="none" stroke-dasharray="4,3"/>
+              <polygon points="116,8 123,12 116,16" fill="rgba(196,154,80,.38)"/>
+            </svg>
+          </div>
+          <div class="cp"><span class="cpi">🕌</span><div class="cpn">Basílica de Nazaré</div><div class="cpd">Cauda da Cobra Grande</div></div>
+        </div>
+        <div class="note">Em janeiro de 1970, durante um tremor de terra sentido em Belém, não faltou quem dissesse que a cobra estava se mexendo — afirmando, medrosamente, que era uma demonstração daquilo que muitos não queriam acreditar.</div>
+      </div>
+    </section>
+
+    <!-- S7 DUALIDADE -->
+    <section class="slide s7">
+      <div class="box">
+        <span class="lbl" style="display:block;text-align:center;margin-bottom:.4vh">Cobra Grande · Oralidade e Narrativa</span>
+        <h2 class="h1" style="text-align:center;margin-bottom:2.2vh">Dois Mundos, <span class="g">Uma Serpente</span></h2>
+        <div class="dw">
+          <div class="ds dl">
+            <div class="dn">Honorato</div>
+            <p class="dt"><strong>Natureza:</strong> Bondoso e prestativo com os ribeirinhos</p>
+            <p class="dt"><strong>Ações:</strong> Ajudava pescadores, salvava náufragos</p>
+            <p class="dt"><strong>Desejo:</strong> Tornar-se humano — a encantação como prisão</p>
+            <p class="dt"><strong>Destino:</strong> Desencantado: leite de mulher + ferro virgem + pele queimada</p>
+          </div>
+          <div class="ddiv"><span class="dvs">versus</span></div>
+          <div class="ds dr">
+            <div class="dn">Maria Caninana</div>
+            <p class="dt"><strong>Natureza:</strong> Cruel e vingativa — a força bruta dos rios</p>
+            <p class="dt"><strong>Ações:</strong> Afundava barcos, matava por prazer</p>
+            <p class="dt"><strong>Símbolo:</strong> A Amazônia indomável — sem piedade</p>
+            <p class="dt"><strong>Destino:</strong> Morta pelo próprio irmão para cessar a maldade</p>
+          </div>
+        </div>
+        <div class="bq" style="margin-top:2.2vh;border-left-color:#2A6A4A"><p>Raul Bopp imortalizou a lenda em Cobra Norato (1931) — a serpente como símbolo da identidade brasileira, fundindo tradição oral amazônica e vanguarda modernista.</p></div>
+      </div>
+    </section>
+
+    <!-- S8 ORALIDADE -->
+    <section class="slide s8">
+      <div class="box" style="text-align:center">
+        <span class="lbl" style="display:block;text-align:center">Patrimônio Imaterial</span>
+        <h2 class="h1" style="margin-bottom:2vh">A Voz que <span class="g">Atravessa Gerações</span></h2>
+        <div style="border-top:1px solid rgba(196,154,80,.15);border-bottom:1px solid rgba(196,154,80,.15);padding:2.5vh 3vw">
+          <p class="oq">O Folclore "constitui um sistema de representações — costumes, tradições, crenças, mitos e formas de manifestação artística — que exprimem um modo de vida particular, um meio de interpretar a realidade social e o ambiente geográfico, de ordenar a vida em sociedade."</p>
+          <p style="font-family:Georgia,serif;font-size:.55rem;letter-spacing:.26em;color:#584E40;text-transform:uppercase;margin-top:1vh">Eunice Durham · citada por Walcyr Monteiro</p>
+        </div>
+        <div class="opills">
+          <div class="op"><span class="opnum">I</span><div class="opt">Transmissão</div><p class="opd">De geração em geração, viva na voz do povo</p></div>
+          <div class="op"><span class="opnum">II</span><div class="opt">Preservação</div><p class="opd">Registro escrito como ato de resistência cultural</p></div>
+          <div class="op"><span class="opnum">III</span><div class="opt">Interpretação</div><p class="opd">O fantástico como modo de compreender o real</p></div>
+          <div class="op"><span class="opnum">IV</span><div class="opt">Pertencimento</div><p class="opd">A lenda como elo com a identidade paraense</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9 OBJETIVOS -->
+    <section class="slide s9">
+      <div class="box">
+        <div class="two">
+          <div>
+            <span class="lbl">O Que Buscamos</span>
+            <h2 class="h1">Objetivos do<br><span class="g">Projeto</span></h2>
+            <div class="rule"></div>
+            <p style="font-size:clamp(.84rem,1.24vw,1.02rem);line-height:1.72;color:#584E40">Aproximar estudantes da rica tradição literária e cultural amazônica, estimulando o pensamento crítico e o orgulho da identidade paraense como fundamento para a vida em sociedade.</p>
+          </div>
+          <div class="objs">
+            <div class="oi"><span class="onum">01</span><p class="ot"><strong>Valorizar a literatura amazônica</strong> como produção cultural legítima e relevante para o mundo contemporâneo.</p></div>
+            <div class="oi"><span class="onum">02</span><p class="ot"><strong>Reconhecer a oralidade</strong> como patrimônio imaterial e veículo de transmissão da cultura regional.</p></div>
+            <div class="oi"><span class="onum">03</span><p class="ot"><strong>Desenvolver a leitura literária</strong> com prazer, criatividade e senso crítico a partir de textos amazônicos.</p></div>
+            <div class="oi"><span class="onum">04</span><p class="ot"><strong>Fortalecer a identidade paraense</strong> e o sentimento de pertencimento à cultura amazônica.</p></div>
+            <div class="oi"><span class="onum">05</span><p class="ot"><strong>Promover o diálogo</strong> entre imaginário popular, história local e expressão artística contemporânea.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 ATIVIDADES -->
+    <section class="slide s10">
+      <div class="box">
+        <span class="lbl" style="display:block;text-align:center">Proposta Pedagógica</span>
+        <h2 class="h1" style="text-align:center;margin-bottom:2.8vh">Atividades <span class="g">e Interações</span></h2>
+        <div class="agrid">
+          <div class="ac"><div class="anum">01</div><div class="atit">Roda de Leitura Oral</div><p class="adsc">Cada estudante narra um conto em voz alta, recriando a tradição amazônica de contação de histórias. Rodas de conversa sobre personagens, medos e a cultura popular de Belém.</p></div>
+          <div class="ac"><div class="anum">02</div><div class="atit">Mapa das Visagens</div><p class="adsc">Criação de um mapa ilustrado de Belém com os locais das histórias — Reduto, Pedreira, Largo da Sé, Soledade — conectando literatura e geografia urbana.</p></div>
+          <div class="ac"><div class="anum">03</div><div class="atit">Reescrita Criativa</div><p class="adsc">Estudantes recontam uma visagem situando-a em Paragominas ou em sua própria comunidade, reconectando a lenda ao território de vida.</p></div>
+          <div class="ac"><div class="anum">04</div><div class="atit">Pesquisa de Campo</div><p class="adsc">Entrevistas com familiares e moradores para coletar histórias da região — a metodologia de Walcyr Monteiro aplicada pelos próprios estudantes.</p></div>
+          <div class="ac"><div class="anum">05</div><div class="atit">Sarau da Encantaria</div><p class="adsc">Evento de encerramento com teatro, música e artes visuais inspiradas nas entidades do livro. Abertura à comunidade escolar.</p></div>
+          <div class="ac xg"><div class="anum">+</div><div class="atit">Comparação Cultural</div><p class="adsc">A Cobra Grande em múltiplas linguagens: lenda oral, Cobra Norato de Bopp (1931), cerâmica marajoara e festivais populares — um mito, muitas formas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 ENCERRAMENTO -->
+    <section class="slide s11">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.04;z-index:1;pointer-events:none" viewBox="0 0 1200 600">
+        <path d="M-80,300 C150,80 420,520 600,300 C780,80 1050,520 1280,300" stroke="rgba(196,154,80,.9)" stroke-width="2.5" fill="none"/>
+      </svg>
+      <div class="clo">
+        <span class="cpre2">Walcyr Monteiro &nbsp;·&nbsp; Belém, 2000</span>
+        <div class="cmain">Ouçamo&#8209;<br>las.</div>
+        <div class="cline" style="margin:2.5vh auto"></div>
+        <span class="ccred">Visagens e Assombrações de Belém &nbsp;·&nbsp; Walcyr Monteiro</span>
+        <div class="cscb">
+          <div class="csbn">Colégio de Aplicação Hilda Oliveira de Sá</div>
+          <div class="csbl">Paragominas, Pará &nbsp;·&nbsp; Projeto de Leitura &nbsp;·&nbsp; Literatura Amazônica</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="pb" onclick="go(-1)">&#8592;</button>
+    <span class="ctr"><span id="cs">1</span>&thinsp;/&thinsp;11</span>
+    <button class="btn" id="nb" onclick="go(1)">&#8594;</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var c=0,sl=[].slice.call(document.querySelectorAll('.slide')),n=sl.length;
+  var dc=document.getElementById('dc');
+  sl.forEach(function(_,i){var d=document.createElement('div');d.className='d'+(i===0?' on':'');d.onclick=function(){gt(i)};dc.appendChild(d)});
+  function ui(){document.getElementById('cs').textContent=c+1;document.getElementById('pb').disabled=(c===0);document.getElementById('nb').disabled=(c===n-1);document.querySelectorAll('.d').forEach(function(d,i){d.classList.toggle('on',i===c)})}
+  function gt(i){if(i===c||i<0||i>=n)return;sl[c].classList.remove('on');c=i;sl[c].classList.add('on');ui()}
+  window.go=function(d){gt(c+d)};
+  document.addEventListener('keydown',function(e){if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();gt(c+1)}else if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();gt(c-1)}});
+  var tx=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},true);document.addEventListener('touchend',function(e){var d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>55)gt(c+(d>0?1:-1))},true);
+  ui();
+})();
+</script>
+</body>
+</html>
